@@ -1,9 +1,14 @@
+
 name: Deploy Static Website
 
 on:
   push:
     branches:
       - main
+
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   deploy:
@@ -13,5 +18,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Display deployment message
-        run: echo "GitHub Actions is working!"
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Deploy website to S3
+        run: |
+          aws s3 sync . s3://saniya-devops-static-website-2026 --delete --exclude ".git/*" --exclude ".github/*" --exclude "README.md"
