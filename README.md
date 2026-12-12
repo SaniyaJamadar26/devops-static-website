@@ -37,3 +37,7 @@ Developer → GitHub Repository → GitHub Actions → AWS IAM Role (OIDC) → A
 
 ## Project Outcome
 Successfully implemented an automated CI/CD pipeline to deploy a static website to AWS S3 whenever changes are pushed to the GitHub repository.
+
+## Website Preview
+
+![My AWS S3 Website](website-screenshot.png)
